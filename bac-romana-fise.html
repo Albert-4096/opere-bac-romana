@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAC Română — Fișe Rapide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0f;
+    --surface: #16161a;
+    --card: #1e1e24;
+    --border: #2a2a35;
+    --accent: #c9a84c;
+    --accent2: #7c6fe0;
+    --text: #e8e8ed;
+    --muted: #888899;
+    --green: #4ecb8d;
+    --red: #e06b6b;
+    --blue: #6bb5e0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+    zoom: 1.4;
+  }
+
+  /* HEADER */
+  header {
+    padding: 2.5rem 2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, #0e0e0f 0%, #1a1520 100%);
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--accent) 0%, #e8c97a 50%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+  }
+  header p { color: var(--muted); margin-top: 0.5rem; font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* LAYOUT */
+  .wrapper { display: flex; height: calc(100vh - 110px); overflow: hidden; }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 260px;
+    min-width: 220px;
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 1rem 0;
+    background: var(--surface);
+    flex-shrink: 0;
+  }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0.8rem 1.2rem 0.3rem;
+    opacity: 0.7;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 1.2rem;
+    cursor: pointer;
+    font-size: 12.5px;
+    color: var(--muted);
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+    line-height: 1.3;
+  }
+  .nav-item:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+  .nav-item.active { color: var(--accent); border-left-color: var(--accent); background: rgba(201,168,76,0.06); }
+  .nav-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--border);
+  }
+  .nav-item.active .nav-dot { background: var(--accent); }
+  .nav-type {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    opacity: 0.6;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  /* CONTENT AREA */
+  .content { flex: 1; overflow-y: auto; padding: 2rem 2.5rem; }
+  .content::-webkit-scrollbar { width: 4px; }
+  .content::-webkit-scrollbar-track { background: transparent; }
+  .content::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  /* CARD */
+  .opera-card { display: none; animation: fadeIn 0.2s ease; }
+  .opera-card.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card-header {
+    margin-bottom: 1.8rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.8rem;
+  }
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    padding: 2px 8px;
+    border-radius: 3px;
+    border: 1px solid;
+  }
+  .tag-curent { color: var(--accent2); border-color: rgba(124,111,224,0.4); background: rgba(124,111,224,0.08); }
+  .tag-specie { color: var(--green); border-color: rgba(78,203,141,0.4); background: rgba(78,203,141,0.08); }
+  .tag-an { color: var(--blue); border-color: rgba(107,181,224,0.4); background: rgba(107,181,224,0.08); }
+  .tag-profil { color: var(--accent); border-color: rgba(201,168,76,0.4); background: rgba(201,168,76,0.08); }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .card-author {
+    color: var(--accent);
+    font-size: 13px;
+    margin-top: 0.3rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  /* SECTIONS */
+  .section { margin-bottom: 1.5rem; }
+  .section-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  ul.bac-list { list-style: none; padding: 0; }
+  ul.bac-list li {
+    padding: 0.3rem 0 0.3rem 1rem;
+    border-left: 2px solid var(--border);
+    margin-bottom: 0.3rem;
+    color: var(--text);
+    font-size: 13.5px;
+    position: relative;
+  }
+  ul.bac-list li::before {
+    content: '—';
+    position: absolute;
+    left: -12px;
+    color: var(--accent);
+    font-weight: bold;
+  }
+
+  .personaj-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.8rem 1rem;
+    margin-top: 0.4rem;
+  }
+  .personaj-name {
+    font-weight: 500;
+    color: var(--accent2);
+    font-size: 14px;
+    margin-bottom: 0.3rem;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* SEARCH */
+  .search-box {
+    padding: 0.8rem 1.2rem;
+  }
+  .search-box input {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.5rem 0.8rem;
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-box input:focus { border-color: var(--accent); }
+  .search-box input::placeholder { color: var(--muted); }
+
+  /* PROGRESS */
+  .progress-wrap { padding: 0.5rem 1.2rem; }
+  .progress-bar {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 0.3rem;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    transition: width 0.3s;
+  }
+  .progress-label { font-size: 10px; color: var(--muted); font-family: 'IBM Plex Mono', monospace; }
+
+  /* MEMORAT BUTTON */
+  .btn-memorat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.5rem;
+    padding: 0.5rem 1rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--muted);
+    font-size: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.05em;
+  }
+  .btn-memorat:hover { border-color: var(--green); color: var(--green); }
+  .btn-memorat.done { border-color: var(--green); color: var(--green); background: rgba(78,203,141,0.08); }
+
+  /* HOME */
+  .home-card {
+  }
+  .home-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--text);
+    margin-bottom: 0.8rem;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0.8rem;
+    margin: 1.5rem 0;
+  }
+  .stat-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .stat-num { font-size: 2rem; font-weight: 700; color: var(--accent); font-family: 'Playfair Display', serif; }
+  .stat-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.2rem; font-family: 'IBM Plex Mono', monospace; }
+
+  .tip-box {
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+    margin-top: 1rem;
+  }
+  .tip-box h3 { color: var(--accent); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-family: 'IBM Plex Mono', monospace; margin-bottom: 0.5rem; }
+  .tip-box ul { list-style: none; padding: 0; }
+  .tip-box ul li { color: var(--muted); font-size: 13px; padding: 0.2rem 0; padding-left: 1rem; position: relative; }
+  .tip-box ul li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
+
+  @media (max-width: 600px) {
+    .sidebar { width: 200px; min-width: 160px; }
+    .content { padding: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>BAC Română — Fișe Rapide</h1>
+  <p>Toate operele esențiale · profil real · 2026</p>
+</header>
+
+<div class="wrapper">
+  <div class="sidebar" id="sidebar">
+    <div class="search-box">
+      <input type="text" placeholder="Caută operă..." id="searchInput" oninput="filterNav()">
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      <div class="progress-label" id="progressLabel">0 / 0 memorate</div>
+    </div>
+    <div id="navContainer"></div>
+  </div>
+
+  <div class="content" id="contentArea"></div>
+</div>
+
+<script>
+const opere = [
+  {
+    id: "home",
+    titlu: "Acasă",
+    autor: "",
+    curent: "",
+    specie: "",
+    an: "",
+    profil: "",
+    isHome: true,
+  },
+  // ── POEZII ───────────────────────────────────────────────
+  {
+    id: "luceafarul",
+    titlu: "Luceafărul",
+    autor: "Mihai Eminescu",
+    curent: "Romantism",
+    specie: "Poem filosofic / liric",
+    an: "1883",
+    profil: "Real + Uman",
+    tema: "Condiția geniului în raport cu lumea, iubirea imposibilă, aspirația spre absolut",
+    viziune: "Geniul este incompatibil cu limitele lumii terestre; superioritatea sa îl condamnă la singurătate; iubirea dintre om și geniu e imposibilă.",
+    caracteristici: [
+      "Poem liric-filosofic de mari dimensiuni (98 strofe)",
+      "Curent: romantism — antiteza geniu/om comun, iubire imposibilă, natura ca reflex al stărilor",
+      "Structură: 4 tablouri — idila terestră, zborul cosmogonic, refuzul demiurgului, deziluzionarea",
+      "Luceafărul = simbol al geniului, al omului superior",
+      "Cătălina = simbolul feminității terestre, imperfecte",
+      "Hyperion = forma cosmică a Luceafărului — coboară și urcă de 3 ori (număr magic)",
+      "Demiurgul refuză dezlegarea morții: geniul nu poate deveni muritor",
+      "Antiteză fundamentală: efemer vs. etern, terestru vs. cosmic",
+      "Tehnica mitologizării și a simbolismului romantic",
+      "Limbaj: muzicalitate, imaginare cosmogonică, metafore profunde",
+    ],
+    personaje: [
+      { nume: "Luceafărul / Hyperion", desc: "Geniul superior, izolat, care aspiră la uman fără a putea deveni muritor" },
+      { nume: "Cătălina", desc: "Femeia terestră, instabilă, care preferă omenescul în defavoarea absolutului" },
+      { nume: "Cătălin", desc: "Pajul — simbolul mediocrității terestre, accesibil și séduisant" },
+      { nume: "Demiurgul", desc: "Creatorul care refuză să-l dezlege pe Hyperion de nemurire" },
+    ],
+    tema_eseu: "Tema și viziunea: prezentați condiția geniului / raportul geniu-lume / iubirea romantică ca imposibilitate."
+  },
+  {
+    id: "plumb",
+    titlu: "Plumb",
+    autor: "George Bacovia",
+    curent: "Simbolism",
+    specie: "Poezie lirică",
+    an: "1916",
+    profil: "Real + Uman",
+    tema: "Moartea, claustrarea, neputința de a ieși din condiția tragică a existenței",
+    viziune: "Existența e o stare de claustrare fără ieșire; lumea exterioară și cea interioară sunt deopotrivă moarte; singurătatea absolută duce la disperare.",
+    caracteristici: [
+      "Curent: simbolism — simbolul central (plumb), muzicalitate prin repetiție, cromatică funebrară",
+      "Două catrene cu structură paralelă (amurgul naturii = amurgul sufletului)",
+      "Simbolul plumbului: apasă, sufocă, e rece, e mortuar — prezent în 6 din 8 versuri",
+      "Câmp semantic funerar: cavou, sicriu, mort, dormea, funerar, vestmânt",
+      "Cromatica: absența culorii, totul e cenușiu-plumburiu",
+      "Eul liric claustrează în spațiu și în sine: 'stam singur lângă mort'",
+      "Tehnica repetiției obsesive = stagnare, neieșire",
+      "Ton elegiac, muzică de doliu",
+      "Iubirea e moartă ('dormea întors amorul meu de plumb') — ipostaza feminină inexistentă",
+      "Poezia deschide volumul 'Plumb' (1916) — programatică pentru simbolismul bacovian",
+    ],
+    personaje: [],
+    tema_eseu: "Particularități ale textului liric: analizați simbolul central, câmpul semantic, tehnica repetiției și relația interior/exterior."
+  },
+  {
+    id: "testament",
+    titlu: "Testament",
+    autor: "Tudor Arghezi",
+    curent: "Modernism",
+    specie: "Artă poetică / Poezie lirică",
+    an: "1927",
+    profil: "Real + Uman",
+    tema: "Rolul poetului și al creației literare; moștenirea culturală transmisă urmașilor",
+    viziune: "Cartea (poezia) e testamentul spiritual al poetului; ea adună durerea, munca și revolta ancestrală și o transformă în frumusețe. Arta e o formă de rezistență și de demnitate.",
+    caracteristici: [
+      "Artă poetică modernistă — reflecție asupra actului de creație",
+      "Curent: modernism — estetizarea urâtului, limbaj inedit, rupere de tradiție",
+      "Eul liric = poetul care lasă cartea ca testament fiului/cititorului",
+      "Tehnica estetizării urâtului: 'Din bube, mucegaiuri și noroi / Iscat-am frumuseți și prețuri noi'",
+      "Metafore ale muncii poetice: sapă, secure, condei, slovă",
+      "Filiera generațională: robii — poetul — urmașii (carte ca transmitere)",
+      "Intertextualitate implicită cu Biblia ('Cuvântul' = Logosul creator)",
+      "Limbaj arghezian: îmbinare de arhaisme, neologisme, termeni vulgari — noutate estetică",
+      "Versul alb și rimele libere — eliberare de canon",
+      "Volumul 'Cuvinte potrivite' (1927) — debut tardiv dar revoluționar",
+    ],
+    personaje: [],
+    tema_eseu: "Tema și viziunea: prezentați conceptul de creație poetică, relația poet-cuvânt, estetizarea urâtului ca procedeu modern."
+  },
+  {
+    id: "eu-nu-strivesc",
+    titlu: "Eu nu strivesc corola de minuni a lumii",
+    autor: "Lucian Blaga",
+    curent: "Expresionism / Modernism",
+    specie: "Artă poetică / Poezie lirică",
+    an: "1919",
+    profil: "Real + Uman",
+    tema: "Cunoașterea poetică vs. cunoașterea rațională; misterul lumii",
+    viziune: "Există două tipuri de cunoaștere: rațională (paradisiacă, luminoasă, care distruge misterul) și poetică (luciferică, care sporește misterul). Poetul alege cunoașterea luciferică.",
+    caracteristici: [
+      "Curent: expresionism și modernism — eul puternic, viziunea cosmică, transcendentul",
+      "Artă poetică prin care Blaga definește propria estetică",
+      "Antiteză centrală: 'eu' (care sporește misterul) vs. 'alții' (care strivesc)",
+      "Metafora 'corolei de minuni' = totalitatea misterelor lumii",
+      "Cunoașterea luciferică: înmulțește misterul, nu îl desface",
+      "Câmp lexical al luminii: lumina lunii, lumina mea, flori, ochi, buze, morminte",
+      "Versul liber fără rimă — libertate formală",
+      "Imagini poetice ale iubirii = modalitate de cunoaștere intuitivă",
+      "Filozofia din 'Trilogia cunoașterii' transpusă poetic",
+      "Volum: 'Poemele luminii' (1919) — debut blagian",
+    ],
+    personaje: [],
+    tema_eseu: "Particularitățile textului liric: analizați antiteza eu/alții, metafora corolei, conceptul de cunoaștere luciferică."
+  },
+  {
+    id: "floare-albastra",
+    titlu: "Floare albastră",
+    autor: "Mihai Eminescu",
+    curent: "Romantism",
+    specie: "Poezie lirică / Idilă romantică",
+    an: "1873",
+    profil: "Real + Uman",
+    tema: "Iubirea ca armonie între om și natură; conflictul dintre ideal și terestru; nostalgia paradisului pierdut",
+    viziune: "Eul romantic oscilează între chemarea iubirii terestre și aspirația spre absolut. Fata reprezintă viața, concretul, iubirea simplă. Refuzul lui duce la pierderea iubirii — și la regret etern.",
+    caracteristici: [
+      "Curent: romantism — natura ca decor al iubirii, antiteza ideal/real, eul poetic sfâșiat",
+      "Structura: două voci lirice — fata (cheamă la iubire concretă) și bărbatul (nostalgie, distanță)",
+      "Floarea albastră = simbol romantic al idealului iubirii, al absolutului inaccesibil (Novalis)",
+      "Fata vorbește în strofe 2–10 — discurs direct, vital, concret, lumesc",
+      "Bărbatul răspunde în ultima strofă — melancolic, distant, regretând",
+      "Natura = cadru simbolic al iubirii: codrul, izvoarele, câmpul",
+      "Antiteză fundamentală: 'Totuși este trist în lume!' — melancolia romantică finală",
+      "Refrenul implicit al chemării: 'Hai în codrul cu verdeață'",
+      "Tehnica contrastului: viața simplă (fata) vs. meditația abstractă (bărbatul)",
+      "Publicat în 'Convorbiri literare' (1873) — perioadă de maturitate eminesciană",
+    ],
+    personaje: [],
+    tema_eseu: "Tema și viziunea: conflictul ideal/real în iubire, simbolul florii albastre, cele două voci lirice și semnificația lor."
+  },
+  {
+    id: "riga-crypto",
+    titlu: "Riga Crypto și lapona Enigel",
+    autor: "Ion Barbu",
+    curent: "Modernism / Ermetism",
+    specie: "Baladă cultă",
+    an: "1930",
+    profil: "Real + Uman",
+    tema: "Iubirea imposibilă; aspirația spre cunoaștere; incompatibilitatea dintre regnuri existențiale",
+    viziune: "Există o incompatibilitate ontologică între planul vegetal-rece (Crypto) și planul uman-solar (Enigel). Cunoașterea deplină presupune sacrificiu.",
+    caracteristici: [
+      "Curent: modernism ermetist — limbaj dificil, simboluri matematice și culturale",
+      "Baladă în maniera folclorică — structură narativă cu refren",
+      "Riga Crypto = regele ciupercilor, rece, vegetal, al umbrei",
+      "Lapona Enigel = fata nordului, aspiră spre soare, spre cunoaștere",
+      "Incompatibilitate: vegetal/uman, rece/cald, noapte/zi, umbră/lumină",
+      "Refrenul: 'Enigel, Enigel, / Du-te, du-te dacă vrei' — respingere protectoare",
+      "Crypto se dezintegrează în soare (devine ciupercă otrăvitoare) — prețul iubirii imposibile",
+      "Simbolismul barbian: matematică, muzică, mit — 'joc secund'",
+      "Limbaj ermetist: 'nufăr îngândurat', 'lapona albă'",
+      "Volumul 'Joc secund' (1930)",
+    ],
+    personaje: [
+      { nume: "Riga Crypto", desc: "Regele ciupercilor — simbolul naturii reci, vegetale, umbrei" },
+      { nume: "Lapona Enigel", desc: "Fata nordică — simbolul aspirației spre lumină, soare, cunoaștere" },
+    ],
+    tema_eseu: "Tema și viziunea: iubirea imposibilă ca incompatibilitate ontologică; simbolismul celor două personaje."
+  },
+  // ── PROZE ────────────────────────────────────────────────
+  {
+    id: "moara-noroc",
+    titlu: "Moara cu noroc",
+    autor: "Ioan Slavici",
+    curent: "Realism",
+    specie: "Nuvelă realist-psihologică",
+    an: "1881",
+    profil: "Real + Uman",
+    tema: "Efectele devastatoare ale lăcomiei; degradarea morală; conflictul dintre valori tradiționale și dorința de îmbogățire",
+    viziune: "Omul care se lasă condus de lăcomie se autodestruge. Valorile morale tradiționale (familia, cinstea, munca) sunt singurele care asigură echilibrul.",
+    caracteristici: [
+      "Curent: realism — veridicitate, personaje tipice, determinism social",
+      "Nuvelă psihologică: accent pe evoluția interioară a personajelor",
+      "Tema: efectele lăcomiei / avidității de bani asupra omului",
+      "Motto: 'Omul să fie mulțumit cu sărăcia sa' — morala operei",
+      "Ghiță: evoluție de la om cinstit la unealtă a lui Lică",
+      "Personaj antagonist: Lică Sămădăul — forța malefică, amoralul absolut",
+      "Ana: victima principală, devine obiect de schimb",
+      "Spațiul morii = spațiu al corupției, al degradării morale",
+      "Tehnica narativă: narator obiectiv, omniscient, exterior",
+      "Final tragic: toată familia distrugă — pedepsire a lăcomiei",
+      "Dialogul — mijloc de caracterizare a personajelor",
+    ],
+    personaje: [
+      { nume: "Ghiță", desc: "Cârciumarul — protagonist care alege banii în detrimentul familiei și valorilor; evoluează tragic" },
+      { nume: "Lică Sămădăul", desc: "Antagonistul — personaj malefic, amoral, forță a răului" },
+      { nume: "Ana", desc: "Soția lui Ghiță — victima degradării morale a soțului" },
+      { nume: "Bătrâna (soacra)", desc: "Reprezintă înțelepciunea tradițională — avertizează de la început" },
+    ],
+    tema_eseu: "Tema și viziunea: degradarea morală prin lăcomie; relația Ghiță-Lică; valori tradiționale vs. aviditate."
+  },
+  {
+    id: "ion",
+    titlu: "Ion",
+    autor: "Liviu Rebreanu",
+    curent: "Realism",
+    specie: "Roman realist obiectiv",
+    an: "1920",
+    profil: "Real + Uman",
+    tema: "Instinctul posesiunii pământului; relația dintre om și pământ; condiția țăranului ardelean",
+    viziune: "Pământul este forța primordială care determină destinele oamenilor. Ion e dominat de două instincte: glasul pământului și glasul iubirii (ambele îl distrug).",
+    caracteristici: [
+      "Primul roman realist modern din literatura română",
+      "Tehnica narativă: narator omniscient obiectiv, tehnica detaliului",
+      "Structura: două mari secvențe — 'Glasul pământului' și 'Glasul iubirii'",
+      "Ion: personaj complex — dorință de pământ ca obsesie primară",
+      "Conflicte multiple: Ion-pământ, Ion-Ana, Ion-Florica, Ion-George, sat-individ",
+      "Mediul: satul ardelean Pripas — monografie socială realistă",
+      "Ana: victima planului matrimonial al lui Ion (pentru zestre = pământ)",
+      "Tragedia dublă: Ion obține pământul dar moare, Ana se sinucide",
+      "Tehnica scenelor de masă: hora, nunta — imagine a comunității",
+      "Determinism social și psihologic: Ion e produsul mediului sărac",
+      "Final: Ion ucis de George — cercul se închide",
+    ],
+    personaje: [
+      { nume: "Ion Pop al Glanetașului", desc: "Protagonist — țăranul dominat de obsesia pământului; inteligent, hotărât, imoral în mijloace" },
+      { nume: "Ana Baciu", desc: "Victima — se mărită cu Ion din dragoste, e tratată ca mijloc de a obține pământul, se sinucide" },
+      { nume: "Florica", desc: "Femeia iubită cu adevărat de Ion — reprezentând glasul iubirii" },
+      { nume: "George Bulbuc", desc: "Rival și în final ucigaș al lui Ion" },
+    ],
+    tema_eseu: "Tema și viziunea: obsesia pământului, conflictul glasul pământului/glasul iubirii, determinismul social."
+  },
+  {
+    id: "enigma-otiliei",
+    titlu: "Enigma Otiliei",
+    autor: "George Călinescu",
+    curent: "Realism / Balzacianism",
+    specie: "Roman realist balzacian / Bildungsroman",
+    an: "1938",
+    profil: "Real + Uman",
+    tema: "Maturizarea unui tânăr; avariția și parvenitism; iubirea și enigma feminității",
+    viziune: "Societatea burgheză este dominată de interese materiale; iubirea autentică e rară; femeia rămâne o enigmă. Otilia e liberă și incomprehensibilă tocmai pentru că nu se lasă definită.",
+    caracteristici: [
+      "Curent: realism balzacian — portret de epocă, tipologii, determinism social",
+      "Bildungsroman: formarea lui Felix Sima (adolescent → adult)",
+      "Titlul inițial: 'Părinții Otiliei' — accentul pe mediul social",
+      "Tehnica narativă: narator obiectiv, descrieri detaliate, tehnica detaliului revelator",
+      "Paternitate spirituală: Costache Giurgiuveanu — tutore bogat și avar",
+      "Moștenirea = subiectul conflictului familial",
+      "Otilia: personaj enigmatic, liber, inaccesibil definiției complete",
+      "Tehnica oglinzilor (relativismul perspectivelor): fiecare personaj o percepe altfel",
+      "Tipologii balzaciene: avarul (Costache), parvenitul (Stănică), geloasa (Aurica)",
+      "Bucureștiul interbelic — monografie socială",
+      "Final: Otilia dispare; Felix eșuează sentimental dar reușește profesional",
+    ],
+    personaje: [
+      { nume: "Otilia Mărculescu", desc: "Personaj enigmatic — liberă, capricioasă, imprevizibilă; nu poate fi definită de un singur unghi" },
+      { nume: "Felix Sima", desc: "Tânărul ce se formează — naiv, îndrăgostit, observator al societății burgheze" },
+      { nume: "Costache Giurgiuveanu", desc: "Avarul — iubește Otilia dar îi refuză bunurile; dominat de avariție" },
+      { nume: "Stănică Rațiu", desc: "Parvenitul — tipologie balzaciană a oportunistului lipsit de scrupule" },
+    ],
+    tema_eseu: "Tema și viziunea: maturizarea lui Felix, enigma feminității Otiliei, critica societății burgheze interbelice."
+  },
+  {
+    id: "ultima-noapte",
+    titlu: "Ultima noapte de dragoste, întâia noapte de război",
+    autor: "Camil Petrescu",
+    curent: "Modernism",
+    specie: "Roman modern subiectiv / Roman al experienței",
+    an: "1930",
+    profil: "Real + Uman",
+    tema: "Gelozia și luciditatea în iubire; experiența războiului; autenticitatea ca principiu existențial",
+    viziune: "Adevărul interior (trăit subiectiv) primează față de realitate. Gelozul lucid se autodistruge prin propria conștiință. Iubirea și războiul sunt amândouă forme ale haosului existențial.",
+    caracteristici: [
+      "Roman modern subiectiv — primul roman modern psihologic din literatura română",
+      "Narator homodiegetic: Ștefan Gheorghidiu — eroul și naratorul coincid",
+      "Tehnica jurnalului de campanie — autenticitate, nota imediatității",
+      "Conștiința ca unic instrument de cunoaștere — influența lui Proust",
+      "Problematica gelosiei: Gheorghidiu nu poate iubi fără certitudini absolute",
+      "Ela: personaj feminin imprecis — nu o cunoaștem decât prin perspectiva subiectivă a lui Ștefan",
+      "Dihotomie: romanul iubirii (partea I) vs. romanul războiului (partea II)",
+      "Războiul = revelator al realității brute vs. abstracția iubirii",
+      "Tehnica monologului interior — fluxul conștiinței",
+      "Final: Ștefan renunță la Ela și la moștenire — eliberare sau eșec?",
+      "Camil Petrescu: 'Nu poți iubi decât cu certitudini absolute'",
+    ],
+    personaje: [
+      { nume: "Ștefan Gheorghidiu", desc: "Intelectualul lucid și gelos — narator și protagonist; se autodistruge prin conștiința sa" },
+      { nume: "Ela", desc: "Soția — percepută exclusiv prin filtrul gelosiei lui Ștefan; ambiguă, posibil nevinovată" },
+    ],
+    tema_eseu: "Tema și viziunea: gelozia ca formă de cunoaștere, subiectivismul narativ, raportul iubire/război ca experiențe limită."
+  },
+  {
+    id: "morometii",
+    titlu: "Moromeții",
+    autor: "Marin Preda",
+    curent: "Realism / Modernism",
+    specie: "Roman modern postbelic",
+    an: "1955 (vol.I), 1967 (vol.II)",
+    profil: "Real + Uman",
+    tema: "Destrămarea lumii țărănești tradiționale; rezistența față de istorie; condiția omului în fața schimbării",
+    viziune: "Ilie Moromete e ultimul om care mai crede că poate sta deoparte de Istorie. Dar Istoria îl zdrobește. Lumea tradițională țărănească dispare ireversibil.",
+    caracteristici: [
+      "Roman politic și social — destrămarea lumii rurale sub presiunea istoriei",
+      "Vol. I: lumea interbelică — familia Moromete ca microcosm",
+      "Vol. II: colectivizarea, dispariția lumii tradiționale",
+      "Ilie Moromete: personaj unic în literatura română — contemplativ, filosofic, ironic",
+      "Monologul interior al lui Moromete — gândire nu narată, ci mimată",
+      "Scena mesei — tablou al familiei care deja se destramă",
+      "Conflicte: Moromete vs. fiii din prima căsătorie (Paraschiv, Nilă, Achim), Moromete vs. stat",
+      "Tehnica narativă: narator obiectiv, schimbare de focalizare în vol. II",
+      "Ironia somoriangă — registru stilistic specific",
+      "Timpul: 'în câmpia Dunării, cu câțiva ani înainte că lumea să se fi schimbat'",
+      "Titlul = familia ca destin colectiv — nu un individ, ci un neam",
+    ],
+    personaje: [
+      { nume: "Ilie Moromete", desc: "Personaj central — țăranul filosof, contemplativ, ironic; rezistă schimbării prin demnitate și gândire" },
+      { nume: "Catrina", desc: "A doua soție — suferința tăcută, marginalizată" },
+      { nume: "Niculae", desc: "Fiul favorit — urmărește o altă cale, comunistă; simbol al rupturii generaționale" },
+    ],
+    tema_eseu: "Tema și viziunea: destrămarea lumii tradiționale, Moromete ca individ vs. Istorie, ironia ca distanță față de suferință."
+  },
+  {
+    id: "baltagul",
+    titlu: "Baltagul",
+    autor: "Mihail Sadoveanu",
+    curent: "Tradiționalism / Realism",
+    specie: "Roman tradițional / Mit / Baladă în proză",
+    an: "1930",
+    profil: "Real + Uman",
+    tema: "Căutarea adevărului și dreptatea; iubirea conjugală; lumea arhaică a muntelui",
+    viziune: "Vitoria Lipan e forța moralei arhaice — nu acceptă moartea soțului fără răzbunare. Universul montan e unul cu legi proprii, în care femeia este pilonul.",
+    caracteristici: [
+      "Roman tradițional sadovenian — lume arhaică, mituri, ritmuri cosmice",
+      "Intertextualitate cu balada 'Miorița' — teme comune (moartea, natura complice)",
+      "Structură: căutare (anchetă) + reconstituire + judecată",
+      "Vitoria Lipan: personaj central feminin excepțional — hotărâtă, inteligentă, tenace",
+      "Nechifor Lipan: soț mort — reconstituiit din mărturii; absent dar prezent",
+      "Spațiul: Moldova montană — lumea ciobanilor, cu legi nescrise",
+      "Viziunea mitică: natura participă la drama umană",
+      "Tehnica anchetei: Vitoria ca detectiv avant la lettre",
+      "Proba baltagului: instrumentul crimei = instrumentul judecății",
+      "Limbaj: arhaisme, regionalisme, ritm sacadat — autenticitate",
+      "Finalul: Vitoria obține dreptatea prin înfruntarea ucigașilor",
+    ],
+    personaje: [
+      { nume: "Vitoria Lipan", desc: "Nevasta — forța morală; anchetează, găsește ucigașii, obține dreptatea prin voință și inteligență" },
+      { nume: "Nechifor Lipan", desc: "Soțul mort — prezent prin absență; reconstituiit din fragmente" },
+      { nume: "Gheorghiță", desc: "Fiul — ucenic al mamei, inițiat în legile comunității" },
+    ],
+    tema_eseu: "Tema și viziunea: dreptatea arhaică, femeia ca pilon moral, intertextualitatea cu Miorița."
+  },
+  {
+    id: "maitreyi",
+    titlu: "Maitreyi",
+    autor: "Mircea Eliade",
+    curent: "Modernism",
+    specie: "Roman modern subiectiv / Roman de dragoste",
+    an: "1933",
+    profil: "Real + Uman",
+    tema: "Iubirea absolută și incompatibilitatea culturală; Orientul vs. Occidentul; inițierea spirituală prin iubire",
+    viziune: "Iubirea nu poate fi redusă la rațiunea occidentală. Allan încearcă să posede și să înțeleagă iubirea ca pe un fapt; Maitreyi o trăiește ca pe un mister. Incompatibilitatea lor e culturală și ontologică.",
+    caracteristici: [
+      "Curent: modernism — narator subiectiv, jurnal intim, autenticitate",
+      "Roman autobiografic — experiența lui Eliade în India (1928-1932)",
+      "Narator homodiegetic: Allan — inginer englez, occidental rațional",
+      "Maitreyi: indiancă inițiată în mistica hinduistă — iubire totală, cosmică",
+      "Tema centrală: incompatibilitatea dintre iubirea occidentală (posesivă) și cea orientală (spirituală)",
+      "Jurnalul lui Allan = filtru subiectiv — Maitreyi rămâne enigmatică",
+      "Ritualul iubirii: Maitreyi se unește simbolic cu natura și cu Allan",
+      "Conflictul cultural: Narendra Sen (tatăl) îl alungă pe Allan când află",
+      "Tehnica ambiguității: nu știm niciodată ce simte cu adevărat Maitreyi",
+      "Allan pierde iubirea prin incapacitatea de a o înțelege în termenii ei proprii",
+      "Romanul e răspunsul Maitreyi reale — a scris 'It Does Not Die' ca replică",
+    ],
+    personaje: [
+      { nume: "Allan", desc: "Inginerul occidental — narator subiectiv; încearcă să raționale iubirea; o pierde prin neînțelegere" },
+      { nume: "Maitreyi Sen", desc: "Indianca mistică — iubire totală, cosmică, inaccesibilă înțelegerii raționale" },
+      { nume: "Narendra Sen", desc: "Tatăl — reprezintă legile culturale și sociale ale lumii orientale tradiționale" },
+    ],
+    tema_eseu: "Tema și viziunea: incompatibilitatea culturală în iubire, subiectivismul narativ, Orientul ca spațiu al misterului."
+  },
+  // ── DRAMĂ / TEATRU ───────────────────────────────────────
+  {
+    id: "scrisoare-pierduta",
+    titlu: "O scrisoare pierdută",
+    autor: "I.L. Caragiale",
+    curent: "Realism / Clasicism",
+    specie: "Comedie",
+    an: "1884",
+    profil: "Real + Uman",
+    tema: "Corupția politică; ipocrizia burgheziei; morala dublă a societății",
+    viziune: "Lumea politică e coruptă până în măduvă; principiile sunt simple mânuiri retorice; personajele sunt tipologii ale viciilor sociale, nu indivizi cu profunzime.",
+    caracteristici: [
+      "Curent: realism critic și clasicism — satira socială, tipologii, comic",
+      "Comedie de moravuri și de caracter — critica vieții politice",
+      "Sursa comicului: situații, limbaj, caractere, intenție",
+      "Tehnica quiproquo-ului: scrisoarea compromițătoare ca motor al acțiunii",
+      "Scrisoarea: instrument de șantaj — putere în mâna celui care o deține",
+      "Tipologii: Zoe (adulterina), Tipătescu (prefectul corupt), Trahanache (cornutul mulțumit), Cațavencu (demagogul), Farfuridi (stupiditatea politică)",
+      "Finalul: toți sunt mulțumiți — nicio pedeapsă = satira cu amar",
+      "Comicul de limbaj: 'Aveți puțintică răbdare', 'Mă-sa, tată-su'",
+      "Didascalii bogate — contribuie la caracterizare",
+      "Structura clasică: 4 acte, conflicte înlănțuite",
+      "Actualitate perenă: corupția politică nu e specifică epocii",
+    ],
+    personaje: [
+      { nume: "Zoe Trahanache", desc: "Adulterina — deținătoarea puterii reale prin scrisoare" },
+      { nume: "Zaharia Trahanache", desc: "Cornutul mulțumit — naiv sau complice?" },
+      { nume: "Tipătescu", desc: "Prefectul — amantul Zoei, corupt și slab" },
+      { nume: "Nae Cațavencu", desc: "Demagogul politician — tipul parvenitului ambițios și ticălos" },
+    ],
+    tema_eseu: "Tema și viziunea: corupția politică, tehnica quiproquo-ului, tipologiile sociale caragialești."
+  },
+  {
+    id: "iona",
+    titlu: "Iona",
+    autor: "Marin Sorescu",
+    curent: "Neomodernism / Postmodernism",
+    specie: "Dramă parabolă",
+    an: "1968",
+    profil: "Real + Uman",
+    tema: "Condiția omului modern; singurătatea existențială; căutarea ieșirii din labirint",
+    viziune: "Omul modern e prizonier în propriul sine — ca Iona în pântecele chitului. Ieșirile sunt iluzorii (mereu alt pântece). Singurul gest autentic de libertate e autocreația.",
+    caracteristici: [
+      "Dramă parabolă — reinterpretarea mitului biblic al lui Iona",
+      "Curent: neomodernism — parabola, absurdul, metateatralitate",
+      "Iona = omul modern singur, vorbind cu sine însuși",
+      "Pescuitul la început = act cotidian fără sens; prinderea — intoarcerea mecanismelor",
+      "Pântecele chitului = condiție a claustrării existențiale",
+      "Iona iese dintr-un pântece în altul — claustrarea e infinită",
+      "Finalul: Iona se speculionează — singurul act liber = autocrearea/sinuciderea creatoare",
+      "Monodramă: un singur personaj care vorbește la persoana I, II și III cu sine",
+      "Ironia soresciana: tragic + comic simultan",
+      "Jocul cu limbajul: cuvintele se joacă, sensul alunecă",
+      "Spectacol al absurdului — influențe Beckett, Ionescu",
+    ],
+    personaje: [
+      { nume: "Iona", desc: "Singurul personaj — omul modern prizonier în sine, căutând ieșiri iluzorii" },
+    ],
+    tema_eseu: "Tema și viziunea: condiția claustrată a omului modern, mitul biblic reinterpretat, gestul final ca libertate."
+  },
+  // ── NON-CANONICI IMPORTANȚI ──────────────────────────────
+  {
+    id: "alexandru-lapusneanul",
+    titlu: "Alexandru Lăpușneanul",
+    autor: "Costache Negruzzi",
+    curent: "Pașoptism / Romantism",
+    specie: "Nuvelă istorică",
+    an: "1840",
+    profil: "Real + Uman",
+    tema: "Tirania; revolta; raportul putere-supunere; psihologia despotului",
+    viziune: "Puterea absolută corupte absolut. Lăpușneanul e un tiran inteligent și implacabil. Modul în care e redat dovedește că arta poate critica puterea.",
+    caracteristici: [
+      "Prima nuvelă istorică română modernă",
+      "Curent: pașoptism + romantism — personaj excepțional în situații excepționale",
+      "Structura: 4 capitole cu mottouri — dramatism crescând",
+      "Lăpușneanul: personaj complex — inteligent, crud, psiholog al mulțimii",
+      "Replici celebre: 'Dacă voi nu mă vreți, eu vă vreu pe voi' / 'Proști, dar mulți'",
+      "Scena piramidei de capete — punctul culminant al cruzimii",
+      "Doamna Ruxanda: personaj feminin — îl otrăvește la finalul operei",
+      "Sursa: cronica lui Ureche + imaginație romantică",
+      "Tehnica contrastului: cruzimea vs. aparenta bunătate",
+      "Finalul: otrăvit de soție — tirania nu e veșnică",
+      "Apariție în 'Dacia Literară' (1840) — primul număr",
+    ],
+    personaje: [
+      { nume: "Alexandru Lăpușneanul", desc: "Despotul cu psihologie complexă — crud dar calculat; personaj romantic excepțional" },
+      { nume: "Doamna Ruxanda", desc: "Soția — îndurată, supusă, dar care în final îl otrăvește" },
+      { nume: "Moțoc", desc: "Boierul fals — trădează și e aruncat mulțimii de însuși Lăpușneanul" },
+    ],
+    tema_eseu: "Tema și viziunea: psihologia tiranului, raportul putere/supunere, tehnica dramatică a contrastului."
+  },
+  {
+    id: "harap-alb",
+    titlu: "Povestea lui Harap-Alb",
+    autor: "Ion Creangă",
+    curent: "Realism / Tradiționalism",
+    specie: "Basm cult",
+    an: "1877",
+    profil: "Real + Uman",
+    tema: "Inițierea / maturizarea; prietenia; binele vs. răul; identitatea",
+    viziune: "Omul devine om prin încercare, nu prin naștere. Calitățile morale (bunătatea, recunoștința, prietenia) sunt mai valoroase decât forța brută. Harap-Alb e inițiatul care devine rege prin merit.",
+    caracteristici: [
+      "Basm cult — structuri folclorice + arta narativă cultă",
+      "Curent: realism umanist, tradiționalism — lumea moldovenilor transpusă în mit",
+      "Harap-Alb: protagonist inițiatic — fiul cel mic al Craiului; naiv → matur",
+      "Spânul: antagonist și inițiator involuntar — îl forțează pe Harap-Alb să evolueze",
+      "Schema inițiatică: probe repetate, ajutoare supranaturale, descoperirea identității",
+      "Ajutoarele: Gerilă, Flămânzilă, Setilă, Ochilă, Păsări-Lăți-Lungilă — fiecare cu o calitate hiperbolizată",
+      "Fata Împăratului Roș: dragoste și recompensă a inițierii",
+      "Motivul basmului: fântâna (capcana Spânului), fetele lui Roș, probele imposibile",
+      "Limbajul creangian: oralitate, expresii populare, ironie, haz",
+      "Finalul: Harap-Alb moare și renaște — inițierea completă",
+      "Mesaj moral: omul bun este răsplătit, omul rău pedepsit",
+    ],
+    personaje: [
+      { nume: "Harap-Alb", desc: "Protagonistul inițiatic — tânărul naiv care devine rege prin bunătate și încercări" },
+      { nume: "Spânul", desc: "Antagonist și inițiator — rolul negativ care paradoxal duce la maturizarea eroului" },
+    ],
+    tema_eseu: "Tema și viziunea: inițierea ca drum spre maturitate, valorile morale tradiționale, tehnica basmului cult."
+  },
+];
+
+// ── STATE ──────────────────────────────────────────────────
+let currentId = "home";
+let memorat = new Set(JSON.parse(localStorage.getItem('bac_memorat') || '[]'));
+
+function saveMemored() {
+  localStorage.setItem('bac_memorat', JSON.stringify([...memorat]));
+}
+
+// ── SECTIONS pentru sidebar ────────────────────────────────
+const sections = [
+  { label: "Start", ids: ["home"] },
+  { label: "Poezii", ids: ["luceafarul","floare-albastra","plumb","testament","eu-nu-strivesc","riga-crypto"] },
+  { label: "Romane & Proze", ids: ["moara-noroc","ion","enigma-otiliei","ultima-noapte","morometii","baltagul","maitreyi"] },
+  { label: "Dramă / Teatru", ids: ["scrisoare-pierduta","iona"] },
+  { label: "Non-canonici", ids: ["alexandru-lapusneanul","harap-alb"] },
+];
+
+function buildNav() {
+  const container = document.getElementById('navContainer');
+  container.innerHTML = '';
+  const operaMap = {};
+  opere.forEach(o => operaMap[o.id] = o);
+
+  sections.forEach(sec => {
+    const label = document.createElement('div');
+    label.className = 'section-label';
+    label.textContent = sec.label;
+    container.appendChild(label);
+
+    sec.ids.forEach(id => {
+      const o = operaMap[id];
+      if (!o) return;
+      const item = document.createElement('div');
+      item.className = 'nav-item' + (id === currentId ? ' active' : '');
+      item.dataset.id = id;
+
+      const dot = document.createElement('span');
+      dot.className = 'nav-dot';
+
+      const nameSpan = document.createElement('span');
+      nameSpan.textContent = o.isHome ? 'Acasă' : o.titlu;
+      nameSpan.style.flex = '1';
+
+      item.appendChild(dot);
+      item.appendChild(nameSpan);
+
+      if (!o.isHome && o.specie) {
+        const type = document.createElement('span');
+        type.className = 'nav-type';
+        const short = o.specie.split('/')[0].trim().split(' ').slice(0,2).join(' ');
+        type.textContent = short;
+        item.appendChild(type);♥<
+      }
+
+      item.onclick = () => navigate(id);
+      container.appendChild(item);
+    });
+  });
+}
+
+function filterNav() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  document.querySelectorAll('.nav-item').forEach(el => {
+    const text = el.textContent.toLowerCase();
+    el.style.display = text.includes(q) ? '' : 'none';
+  });
+}
+
+function updateProgress() {
+  const total = opere.filter(o => !o.isHome).length;
+  const done = memorat.size;
+  const pct = total ? (done / total * 100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `${done} / ${total} memorate`;
+}
+
+function navigate(id) {
+  currentId = id;
+  document.querySelectorAll('.nav-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.id === id);
+  });
+  document.querySelectorAll('.opera-card').forEach(el => {
+    el.classList.toggle('active', el.dataset.id === id);
+  });
+}
+
+function toggleMemorat(id) {
+  if (memorat.has(id)) memorat.delete(id);
+  else memorat.add(id);
+  saveMemored();
+  updateProgress();
+  // update button
+  const btn = document.querySelector(`.btn-memorat[data-id="${id}"]`);
+  if (btn) {
+    btn.classList.toggle('done', memorat.has(id));
+    btn.textContent = memorat.has(id) ? '✓ Memorat' : '○ Marchează memorat';
+  }
+}
+
+function buildCards() {
+  const area = document.getElementById('contentArea');
+  area.innerHTML = '';
+
+  opere.forEach(o => {
+    const card = document.createElement('div');
+    card.className = 'opera-card' + (o.id === currentId ? ' active' : '');
+    card.dataset.id = o.id;
+
+    if (o.isHome) {
+      card.innerHTML = buildHomeCard();
+    } else {
+      card.innerHTML = buildOperaCard(o);
+    }
+    area.appendChild(card);
+  });
+
+  // Wire memorat buttons
+  document.querySelectorAll('.btn-memorat').forEach(btn => {
+    btn.addEventListener('click', () => toggleMemorat(btn.dataset.id));
+  });
+}
+
+function buildHomeCard() {
+  const total = opere.filter(o => !o.isHome).length;
+  const poetry = opere.filter(o => o.specie && o.specie.toLowerCase().includes('poezi') || o.specie && o.specie.toLowerCase().includes('liric') || o.specie && o.specie.toLowerCase().includes('artă')).length;
+  return `
+  <div class="home-card">
+    <h2>Fișe BAC Română — Profil Real · 2026</h2>
+    <p style="color:var(--muted); line-height:1.8; font-size:13px;">
+      Tot ce trebuie să memorezi pentru Subiectul III — comprimat la maxim.<br>
+      Selectează o operă din meniu. Marchează fiecare operă ca memorată pentru a urmări progresul.
+    </p>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-num">${total}</div><div class="stat-label">Opere totale</div></div>
+      <div class="stat-box"><div class="stat-num">6</div><div class="stat-label">Poezii</div></div>
+      <div class="stat-box"><div class="stat-num">7</div><div class="stat-label">Romane/Proze</div></div>
+      <div class="stat-box"><div class="stat-num">2</div><div class="stat-label">Teatru</div></div>
+    </div>
+    <div class="tip-box">
+      <h3>Structura Subiectului III</h3>
+      <ul>
+        <li><b>Tema și viziunea despre lume</b> — prezinți tema, viziunea autorului, 2-3 secvențe relevante</li>
+        <li><b>Particularitățile unui personaj</b> — descriere, relație cu alții, evoluție, semnificație</li>
+        <li><b>Relația dintre două personaje</b> — cum se complementează/opun, ce semnifică</li>
+        <li><b>Particularitățile unui text liric</b> — temă, imagini, procedee artistice, structură</li>
+        <li><b>Toate eseurile</b>: introducere → 2 argumente cu citate → concluzie = 6-10p dacă e structurat</li>
+      </ul>
+    </div>
+    <div class="tip-box" style="margin-top:0.8rem; background:rgba(124,111,224,0.06); border-color:rgba(124,111,224,0.2);">
+      <h3>Curentele literare — cheat sheet</h3>
+      <ul>
+        <li><b>Romantism</b>: geniu vs. mediocritate, natura, iubire imposibilă, mit, Eminescu</li>
+        <li><b>Realism</b>: societate, tipologii, determinism, narator obiectiv, Slavici, Rebreanu, Călinescu</li>
+        <li><b>Simbolism</b>: simbol central, muzicalitate, culori, sinestezii, Bacovia</li>
+        <li><b>Modernism</b>: subiectivism, inovație formală, conștiință, Camil, Arghezi, Blaga</li>
+        <li><b>Neomodernism</b>: abstracție, imagine insolită, Nichita Stănescu, Sorescu</li>
+        <li><b>Tradiționalism</b>: lumea rurală, mit, trecut, Sadoveanu, Creangă</li>
+      </ul>
+    </div>
+  </div>`;
+}
+
+function buildOperaCard(o) {
+  const isDone = memorat.has(o.id);
+  const chars = (o.caracteristici || []).map(c => `<li>${c}</li>`).join('');
+  const pers = (o.personaje || []).map(p => `
+    <div class="personaj-box">
+      <div class="personaj-name">${p.nume}</div>
+      <div style="color:var(--muted); font-size:12.5px;">${p.desc}</div>
+    </div>`).join('');
+
+  return `
+  <div class="card-header">
+    <div class="card-meta">
+      ${o.curent ? `<span class="tag tag-curent">${o.curent}</span>` : ''}
+      ${o.specie ? `<span class="tag tag-specie">${o.specie}</span>` : ''}
+      ${o.an ? `<span class="tag tag-an">${o.an}</span>` : ''}
+      ${o.profil ? `<span class="tag tag-profil">${o.profil}</span>` : ''}
+    </div>
+    <div class="card-title">${o.titlu}</div>
+    <div class="card-author">— ${o.autor}</div>
+  </div>
+
+  ${o.tema ? `
+  <div class="section">
+    <div class="section-title">Temă</div>
+    <p style="font-size:13.5px; color:var(--text); line-height:1.7;">${o.tema}</p>
+  </div>` : ''}
+
+  ${o.viziune ? `
+  <div class="section">
+    <div class="section-title">Viziune despre lume</div>
+    <p style="font-size:13.5px; color:var(--muted); line-height:1.7;">${o.viziune}</p>
+  </div>` : ''}
+
+  ${chars ? `
+  <div class="section">
+    <div class="section-title">Caracteristici esențiale</div>
+    <ul class="bac-list">${chars}</ul>
+  </div>` : ''}
+
+  ${pers ? `
+  <div class="section">
+    <div class="section-title">Personaje</div>
+    ${pers}
+  </div>` : ''}
+
+  ${o.tema_eseu ? `
+  <div class="section">
+    <div class="section-title">La eseu — focus pe</div>
+    <p style="font-size:12.5px; color:var(--accent); padding: 0.6rem 1rem; background: rgba(201,168,76,0.06); border-left: 2px solid var(--accent); border-radius:0 4px 4px 0;">${o.tema_eseu}</p>
+  </div>` : ''}
+
+  <button class="btn-memorat ${isDone ? 'done' : ''}" data-id="${o.id}">
+    ${isDone ? '✓ Memorat' : '○ Marchează memorat'}
+  </button>`;
+}
+
+// Init
+buildNav();
+buildCards();
+updateProgress();
+</script>
+</body>
+</html>

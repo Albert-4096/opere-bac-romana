@@ -1,0 +1,7 @@
+services:
+  frontend:
+    build: .
+    container_name: bac-romana-website
+    ports:
+      - "8165:80"
+    restart: unless-stopped
